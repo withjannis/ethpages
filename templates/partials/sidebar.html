@@ -8,11 +8,28 @@
 <nav id="sidebar" class="sidebar" aria-label="Contents">
   <a class="site-title" href="{{ get_url(path='@/_index.md') }}">{{ config.title }}</a>
 
+  <div class="controls">
+    <label for="theme-select">Theme</label>
+    <select id="theme-select" data-setting="theme">
+      <option value="auto">Auto (system)</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+    <label for="font-select">Font</label>
+    <select id="font-select" data-setting="font">
+      <option value="">Palatino (Loggia), like the script</option>
+      <option value="lmodern">Latin Modern (LaTeX default)</option>
+      <option value="stix">STIX Two</option>
+      <option value="libertinus">Libertinus Serif</option>
+      <option value="sourceserif">Source Serif 4</option>
+    </select>
+  </div>
+
   <fieldset class="filters">
     <legend>Show</legend>
-    <label><input type="checkbox" data-kind="def" checked> Definitions</label>
-    <label><input type="checkbox" data-kind="res" checked> Lemmas &amp; theorems</label>
-    <label><input type="checkbox" data-kind="ex" checked> Examples</label>
+    <label><input type="checkbox" data-kind="def" checked> Def.</label>
+    <label><input type="checkbox" data-kind="res" checked> Lemma/Thm.</label>
+    <label><input type="checkbox" data-kind="ex" checked> Ex.</label>
   </fieldset>
 
   {%- for course_path in root.subsections %}

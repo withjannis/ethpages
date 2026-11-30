@@ -15,7 +15,8 @@ content/
   dm/ch2.md            one page per chapter (front matter: title, weight, extra.chapter)
 templates/             base, sidebar, home, course, chapter
 static/site.{css,js}   layout, item styling, KaTeX setup, sidebar filters
-static/vendor/         LaTeX.css 1.14.0 and KaTeX 0.19.1 (vendored, MIT)
+static/vendor/         LaTeX.css 1.14.0, KaTeX 0.19.1 (MIT); text fonts Loggia, STIX Two,
+                       Libertinus, Source Serif 4 (OFL)
 scripts/lint-math.py   catches LaTeX that Markdown would mangle
 ```
 

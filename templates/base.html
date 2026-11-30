@@ -5,14 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <script>
+    // Apply theme/font before first paint (no flash). Values come from the sidebar switcher.
+    (function () {
+      var d = document.documentElement, get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+      var theme = get("ethpages.theme") || "auto";
+      if (theme === "auto") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.dataset.theme = theme;
+      var font = get("ethpages.font");
+      if (font) d.dataset.font = font;
+    })();
+  </script>
   <link rel="stylesheet" href="{{ get_url(path='vendor/latex-css/style.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='vendor/fonts/fonts.css') }}">
   <link rel="stylesheet" href="{{ get_url(path='vendor/katex/katex.min.css') }}">
   <link rel="stylesheet" href="{{ get_url(path='site.css') }}">
   <script defer src="{{ get_url(path='vendor/katex/katex.min.js') }}"></script>
   <script defer src="{{ get_url(path='vendor/katex/auto-render.min.js') }}"></script>
   <script defer src="{{ get_url(path='site.js') }}"></script>
 </head>
-<body class="latex-dark-auto">
+<body>
   <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ Contents</button>
   <div class="layout">
     {% include "partials/sidebar.html" %}

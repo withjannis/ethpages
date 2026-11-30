@@ -51,28 +51,86 @@
         });
       }
 
-      // "Definition 2.1 (Mathematical statement) · p. 7" → label / title / page
+      // "Definition 2.1 (Mathematical statement) · p. 7" → run-in label as in
+      // the script: **Definition 2.1.** (Mathematical statement) A mathematical …
       var text = h.textContent.trim();
       var m = text.match(/^(\S+\s+[\d.]+)\s*(.*?)\s*(?:·\s*p\.\s*(\d+))?$/);
-      if (!m) return;
-      h.textContent = "";
-      var label = document.createElement("span");
-      label.className = "label";
-      label.textContent = m[1] + ".";
-      h.appendChild(label);
-      if (m[2]) {
-        var title = document.createElement("span");
-        title.className = "title";
-        title.textContent = " " + m[2];
-        h.appendChild(title);
+      if (m) {
+        var head = document.createElement("span");
+        var label = document.createElement("span");
+        label.className = "label";
+        label.textContent = m[1] + ". ";
+        head.appendChild(label);
+        if (m[2]) {
+          var title = document.createElement("span");
+          title.className = "title";
+          title.textContent = m[2];
+          head.appendChild(title);
+        }
+        var first = h.nextElementSibling;
+        if (first && first.tagName === "P" && !/^\s*\$\$/.test(first.textContent)) {
+          first.insertBefore(head, first.firstChild);
+          first.classList.add("runin");
+        } else {
+          var p = document.createElement("p");
+          p.className = "runin";
+          p.appendChild(head);
+          if (box.classList.contains("item") && h.nextElementSibling &&
+              h.nextElementSibling.classList.contains("stmt")) p.classList.add("stmt");
+          box.insertBefore(p, first);
+        }
+        if (m[3]) {
+          var pg = document.createElement("span");
+          pg.className = "pg";
+          pg.textContent = "p. " + m[3];
+          pg.title = "Page in the script";
+          box.appendChild(pg);
+        }
+        // The box takes over the anchor so #def-2-1 still scrolls to the item.
+        box.id = h.id;
+        box.removeChild(h);
       }
-      if (m[3]) {
-        var pg = document.createElement("span");
-        pg.className = "pg";
-        pg.textContent = "p. " + m[3];
-        pg.title = "Page in the script";
-        h.appendChild(pg);
+
+      // "Proof: …" / "Proof idea: …" → italic label and an end-of-proof box
+      Array.prototype.forEach.call(box.querySelectorAll(":scope > p"), function (para) {
+        var t = para.firstChild;
+        if (!t || t.nodeType !== 3) return;
+        var pm = t.data.match(/^\s*(Proof(?: idea| by [a-z ]+)?)[:.]\s*/);
+        if (!pm) return;
+        t.data = t.data.slice(pm[0].length);
+        t.data = t.data.charAt(0).toUpperCase() + t.data.slice(1);
+        var lab = document.createElement("span");
+        lab.className = "proof-label";
+        lab.textContent = pm[1].charAt(0).toUpperCase() + pm[1].slice(1) + ". ";
+        para.insertBefore(lab, t);
+        para.classList.add("prf");
+        para.classList.remove("stmt");
+      });
+    });
+  }
+
+  function setupSettings() {
+    var root = document.documentElement;
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    var apply = {
+      theme: function (v) {
+        root.dataset.theme = (v === "light" || v === "dark") ? v : (media.matches ? "dark" : "light");
+      },
+      font: function (v) {
+        if (v) root.dataset.font = v; else delete root.dataset.font;
       }
+    };
+    Array.prototype.forEach.call(document.querySelectorAll("select[data-setting]"), function (sel) {
+      var key = "ethpages." + sel.dataset.setting;
+      var stored = storage(key);
+      if (stored !== null) sel.value = stored;
+      sel.addEventListener("change", function () {
+        storage(key, sel.value);
+        apply[sel.dataset.setting](sel.value);
+      });
+    });
+    media.addEventListener("change", function () {
+      apply.theme(storage("ethpages.theme") || "auto");
     });
   }
 
@@ -157,6 +215,7 @@
     if (content) wrapItems(content);
     renderMath();
     setupFilters();
+    setupSettings();
     setupDrawer();
     markActive();
     window.addEventListener("hashchange", markActive);
