@@ -24,7 +24,7 @@
   <script defer src="{{ get_url(path='vendor/katex/auto-render.min.js') }}"></script>
   <script defer src="{{ get_url(path='site.js') }}"></script>
 </head>
-<body>
+<body data-items="{{ get_url(path='@/items.md') }}">
   <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ Contents</button>
   <div class="layout">
     {% include "partials/sidebar.html" %}
@@ -32,5 +32,14 @@
       {% block content %}{% endblock content %}
     </main>
   </div>
+
+  <div class="search-modal" hidden>
+    <div class="search-box" role="dialog" aria-label="Search">
+      <input type="search" class="search-input" placeholder="2.19 · lemma 2.3 · tautology · Folgerung · pigeonhole" autocomplete="off" spellcheck="false">
+      <ol class="search-results"></ol>
+      <p class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> select · <kbd>↵</kbd> open · <kbd>esc</kbd> close</p>
+    </div>
+  </div>
+  <div class="popover" hidden></div>
 </body>
 </html>

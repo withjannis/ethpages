@@ -1,5 +1,5 @@
 {#- Sidebar: every course (subsection of the root), every chapter (page of the
-    course), every script section (h2) and every item (h3) in it.
+    course with extra.chapter), every script section (h2) and every item (h3).
     Items are numbered headings like
       ### Definition 2.1 (Mathematical statement) · p. 7 {#def-2-1}
     so the list is generated from the Markdown alone. -#}
@@ -8,35 +8,53 @@
 <nav id="sidebar" class="sidebar" aria-label="Contents">
   <a class="site-title" href="{{ get_url(path='@/_index.md') }}">{{ config.title }}</a>
 
-  <div class="controls">
-    <label for="theme-select">Theme</label>
-    <select id="theme-select" data-setting="theme">
-      <option value="auto">Auto (system)</option>
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
-    </select>
-    <label for="font-select">Font</label>
-    <select id="font-select" data-setting="font">
-      <option value="">Palatino (Loggia), like the script</option>
-      <option value="lmodern">Latin Modern (LaTeX default)</option>
-      <option value="stix">STIX Two</option>
-      <option value="libertinus">Libertinus Serif</option>
-      <option value="sourceserif">Source Serif 4</option>
-    </select>
-  </div>
+  <button type="button" class="search-open" title="Search (⌘K or /)">
+    <span>Search definitions, lemmas, terms…</span><kbd>⌘K</kbd>
+  </button>
+
+  <details class="settings">
+    <summary>View</summary>
+    <div class="controls">
+      <label for="theme-select">Theme</label>
+      <select id="theme-select" data-setting="theme">
+        <option value="auto">Auto (system)</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <label for="font-select">Font</label>
+      <select id="font-select" data-setting="font">
+        <option value="">Palatino (Loggia), like the script</option>
+        <option value="lmodern">Latin Modern (LaTeX default)</option>
+        <option value="stix">STIX Two</option>
+        <option value="libertinus">Libertinus Serif</option>
+        <option value="sourceserif">Source Serif 4</option>
+      </select>
+    </div>
+  </details>
 
   <fieldset class="filters">
     <legend>Show</legend>
     <label><input type="checkbox" data-kind="def" checked> Def.</label>
     <label><input type="checkbox" data-kind="res" checked> Lemma/Thm.</label>
     <label><input type="checkbox" data-kind="ex" checked> Ex.</label>
+    <br>
+    <label title="Hide proofs, remarks and examples (key: s)"><input type="checkbox" data-mode="stmt-only"> Statements only</label>
+    <label title="Only items you marked as shaky"><input type="checkbox" data-mode="only-shaky"> Only <span class="mark-sym">?</span> shaky</label>
   </fieldset>
+
+  <input type="search" class="side-filter" placeholder="Filter list…" aria-label="Filter the list">
 
   {%- for course_path in root.subsections %}
   {%- set course = get_section(path=course_path) %}
   <section class="course">
     <h2><a href="{{ course.permalink }}">{{ course.extra?.short or course.title }}</a></h2>
+    <div class="aux-links">
+      {%- for ch in course.pages %}{% if ch.extra?.aux %}
+      <a href="{{ ch.permalink }}"{% if here == ch.path %} class="here"{% endif %}>{{ ch.title }}</a>
+      {%- endif %}{% endfor %}
+    </div>
     {%- for ch in course.pages %}
+    {%- if ch.extra?.chapter %}
     <details class="chapter"{% if here == ch.path %} open{% endif %}>
       <summary><a href="{{ ch.permalink }}"><span class="num">{{ ch.extra.chapter }}</span> {{ ch.title }}</a></summary>
       {%- for sec in ch.toc %}
@@ -56,7 +74,12 @@
       {%- endif %}
       {%- endfor %}
     </details>
+    {%- endif %}
     {%- endfor %}
   </section>
   {%- endfor %}
+
+  <p class="keys">
+    <kbd>/</kbd> search · <kbd>j</kbd> <kbd>k</kbd> next/prev · <kbd>m</kbd> mark · <kbd>s</kbd> statements only · <kbd>y</kbd> copy link · <kbd>p</kbd> print
+  </p>
 </nav>

@@ -23,6 +23,22 @@ scripts/lint-math.py   catches LaTeX that Markdown would mangle
 All content lives in the Markdown files; the sidebar is generated from their
 headings.
 
+## Study tools (static/site.js)
+
+- **Search** (`⌘K` or `/`): by number (`2.19`, `lemma 2.3`, `ex 2.3`), name,
+  defined term or German term. Uses `/items/`, a JSON index of all items that
+  `templates/items.html` generates from the rendered chapters.
+- **Cross-references**: "Definition 2.6", "Lemma 2.1", … in any text become
+  links with a hover preview; every item lists the items that use it.
+- **Sidebar**: filter box, follows your scroll position, hover previews.
+- **Marks** per item (○ → ✓ understood → ? shaky), stored in the browser;
+  "Only ? shaky" filter.
+- **Statements only** (`s`): hides proofs, remarks, examples. Print (`p`)
+  gives a clean cheat sheet.
+- Keys: `j`/`k` next/previous item, `m` mark, `y` copy link.
+- `content/dm/terms.md` (generated A–Z index) and `content/dm/notation.md`
+  are pages with `extra.aux = true`; chapters have `extra.chapter`.
+
 ## Writing items
 
 ```markdown

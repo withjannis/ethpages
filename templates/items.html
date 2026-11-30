@@ -1,0 +1,20 @@
+{#- Machine-readable index of every item (JSON, served at /items/).
+    Each entry carries the rendered HTML of the item: everything after its
+    <h3 id="…"> up to the next heading; site.js parses it for search,
+    hover previews, "used by" links and the term index. -#}
+{%- set root = get_section(path="_index.md") -%}
+{%- set_global first = true -%}
+[
+{%- for course_path in root.subsections %}
+{%- set course = get_section(path=course_path) %}
+{%- for ch in course.pages %}
+{%- if ch.extra?.chapter %}
+{%- set chunks = ch.content | split(pat='<h3 id="') %}
+{%- for c in chunks[1:] %}
+{%- if not first %},{% endif %}{% set_global first = false %}
+{"course": {{ (course.extra?.short or course.title) | json_encode | safe }}, "chapter": {{ ch.extra.chapter | json_encode | safe }}, "chapterTitle": {{ ch.title | json_encode | safe }}, "url": {{ ch.permalink | json_encode | safe }}, "chunk": {{ c | json_encode | safe }}}
+{%- endfor %}
+{%- endif %}
+{%- endfor %}
+{%- endfor %}
+]

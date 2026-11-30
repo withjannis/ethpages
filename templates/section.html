@@ -13,6 +13,7 @@
   </thead>
   <tbody>
   {%- for ch in section.pages %}
+  {%- if not ch.extra?.chapter %}{% continue %}{% endif %}
   {%- set_global n_def = 0 %}{%- set_global n_res = 0 %}{%- set_global n_ex = 0 %}
   {%- for sec in ch.toc %}{%- for it in sec.children %}
     {%- set kind = it.id | split(pat="-") | first %}
