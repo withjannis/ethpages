@@ -52,7 +52,8 @@ resolve_zola() {
             local tarball="zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
             curl -fsSL -o "${tarball}" \
                 "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/${tarball}" >&2
-            tar -xzf "${tarball}" >&2
+            # The archive also carries licenses and man pages; take only the binary.
+            tar -xzf "${tarball}" zola >&2
             rm -f "${tarball}"
             echo ./zola
             ;;
