@@ -4,7 +4,7 @@
       ### Definition 2.1 (Mathematical statement) · p. 7 {#def-2-1}
     so the list is generated from the Markdown alone. -#}
 {%- set root = get_section(path="_index.md") -%}
-{%- set here = current_path | default(value="/") -%}
+{%- set here = current_path or "/" -%}
 <nav id="sidebar" class="sidebar" aria-label="Contents">
   <a class="site-title" href="{{ get_url(path='@/_index.md') }}">{{ config.title }}</a>
 
@@ -18,7 +18,7 @@
   {%- for course_path in root.subsections %}
   {%- set course = get_section(path=course_path) %}
   <section class="course">
-    <h2><a href="{{ course.permalink }}">{{ course.extra.short | default(value=course.title) }}</a></h2>
+    <h2><a href="{{ course.permalink }}">{{ course.extra?.short or course.title }}</a></h2>
     {%- for ch in course.pages %}
     <details class="chapter"{% if here == ch.path %} open{% endif %}>
       <summary><a href="{{ ch.permalink }}"><span class="num">{{ ch.extra.chapter }}</span> {{ ch.title }}</a></summary>
@@ -28,13 +28,12 @@
       <ul>
         {%- for it in sec.children %}
         {%- set kind = it.id | split(pat="-") | first %}
-        {%- set parts = it.title | split(pat=" · ") %}
-        {%- set head = parts | first %}
-        {#- "Definition 2.1 (Mathematical statement)" → number + name #}
-        {%- set words = head | split(pat=" ") %}
-        {%- set number = words | nth(n=1) %}
-        {%- set name = words | slice(start=2) | join(sep=" ") | trim_start_matches(pat="(") | trim_end_matches(pat=")") %}
-        <li class="k-{{ kind }}"><a href="{{ it.permalink }}" data-target="{{ it.id }}"><span class="kind">{{ config.extra.kinds[kind] | default(value=kind) }} {{ number }}</span>{% if name %} <span class="name">{{ name }}</span>{% endif %}</a></li>
+        {#- "Definition 2.1 (Mathematical statement) · p. 7" → number + name #}
+        {%- set words = (it.title | split(pat=" · "))[0] | split(pat=" ") %}
+        {%- set number = words[1] %}
+        {%- set name = words[2:] | join(sep=" ") %}
+        {%- set name = name[1:-1] if name[:1] == "(" and name[-1:] == ")" else name %}
+        <li class="k-{{ kind }}"><a href="{{ it.permalink }}" data-target="{{ it.id }}"><span class="kind">{{ config.extra.kinds?[kind] or kind }} {{ number }}</span>{% if name %} <span class="name">{{ name }}</span>{% endif %}</a></li>
         {%- endfor %}
       </ul>
       {%- endif %}

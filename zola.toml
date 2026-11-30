@@ -5,6 +5,9 @@ description = "Definitions, lemmas, theorems and examples from the ETH CS first-
 default_language = "en"
 
 compile_sass = false
+# Content is plain Markdown + LaTeX: never run it through Tera, so `{{`, `{%`
+# or `{#…#}` inside math cannot break the build.
+skip_content_templating = ["**/*.md"]
 build_search_index = false
 
 [markdown]

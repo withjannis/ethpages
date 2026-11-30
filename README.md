@@ -2,7 +2,7 @@
 
 Definitions, lemmas, theorems, corollaries and examples from the ETH CS
 first-semester scripts, with the scripts' numbering and page references.
-Static site built with [Zola](https://www.getzola.org/), styled with
+Static site built with [Zola](https://www.getzola.org/) 0.23, styled with
 [LaTeX.css](https://latex.vercel.app/), math by [KaTeX](https://katex.org/),
 deployed as a Cloudflare Worker with static assets.
 
@@ -66,12 +66,27 @@ runs before KaTeX, so inside math:
 Macros (defined in `static/site.js`): `\N \Z \Q \R \C`, `\set{…}`,
 `\pimp` / `\piff` (the script's proof-step arrows), `\defiff`, `\nmodels`.
 
-## Build and deploy
+## Run locally (macOS)
 
 ```sh
-./build.sh serve    # local dev server on http://127.0.0.1:1111
-./build.sh          # build into ./public
+brew bundle         # installs zola and python (see Brewfile)
+./build.sh serve    # http://127.0.0.1:1111, live reload on save
 ```
+
+Other commands:
+
+```sh
+./build.sh          # lint + build into ./public
+./build.sh lint     # only check the math in content/
+```
+
+Zola is pinned to the version Homebrew ships (`ZOLA_VERSION` in
+`build.sh`, currently 0.23.6); Cloudflare downloads exactly that release.
+Zola minor versions break templates (0.23 moved to Tera 2), so after
+`brew upgrade zola` the build warns about the mismatch: test locally, then
+bump `ZOLA_VERSION` so production follows.
+
+## Deploy
 
 Cloudflare Workers Builds runs `bash ./build.sh` (see `wrangler.toml`).
 
