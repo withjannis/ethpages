@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+
+{% block content %}
+<h1>{{ section.title }}</h1>
+{% if section.extra.source %}<p class="author">{{ section.extra.source }}</p>{% endif %}
+{{ section.content | safe }}
+
+<table class="chapters">
+  <thead>
+    <tr><th>Chapter</th><th>Def.</th><th>Lemma/Thm./Cor.</th><th>Ex.</th></tr>
+  </thead>
+  <tbody>
+  {%- for ch in section.pages %}
+  {%- set_global n_def = 0 %}{%- set_global n_res = 0 %}{%- set_global n_ex = 0 %}
+  {%- for sec in ch.toc %}{%- for it in sec.children %}
+    {%- set kind = it.id | split(pat="-") | first %}
+    {%- if kind == "def" %}{% set_global n_def = n_def + 1 %}
+    {%- elif kind == "ex" %}{% set_global n_ex = n_ex + 1 %}
+    {%- else %}{% set_global n_res = n_res + 1 %}{% endif %}
+  {%- endfor %}{%- endfor %}
+    <tr>
+      <td><a href="{{ ch.permalink }}">{{ ch.extra.chapter }}&ensp;{{ ch.title }}</a></td>
+      <td>{{ n_def }}</td><td>{{ n_res }}</td><td>{{ n_ex }}</td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+{% endblock content %}

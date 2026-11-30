@@ -1,16 +1,21 @@
-# The URL the site will be built for
-base_url = "https://ethpages.pages.dev"
+# Production URL. Branch previews override this in build.sh (--base-url).
+base_url = "https://ethpages.withjannis.dev"
+title = "ethpages"
+description = "Definitions, lemmas, theorems and examples from the ETH CS first-semester scripts."
+default_language = "en"
 
-# Whether to automatically compile all Sass files in the sass directory
-compile_sass = true
-
-# Whether to build a search index to be used later on by a JavaScript library
+compile_sass = false
 build_search_index = false
 
 [markdown]
+# Must stay off: it would turn quotes/dashes inside $…$ into typographic ones.
+smart_punctuation = false
+bottom_footnotes = true
 
 [markdown.highlighting]
 theme = "catppuccin-mocha"
 
 [extra]
-# Put all your custom variables here
+# Labels used in the sidebar, keyed by the id prefix of an item heading
+# (e.g. `{#def-2-1}` → "def").
+kinds = { def = "Def.", lem = "Lemma", thm = "Thm.", cor = "Cor.", ex = "Ex." }

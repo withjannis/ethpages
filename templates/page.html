@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.extra.chapter }} {{ page.title }} · {{ config.title }}{% endblock title %}
+
+{% block content %}
+<h1><span class="chapnum">Chapter {{ page.extra.chapter }}</span>{{ page.title }}</h1>
+<article class="script">
+{{ page.content | safe }}
+</article>
+
+<nav class="pager">
+  {%- if page.lower %}<a class="prev" href="{{ page.lower.permalink }}">← {{ page.lower.extra.chapter }} {{ page.lower.title }}</a>{% endif %}
+  {%- if page.higher %}<a class="next" href="{{ page.higher.permalink }}">{{ page.higher.extra.chapter }} {{ page.higher.title }} →</a>{% endif %}
+</nav>
+{% endblock content %}

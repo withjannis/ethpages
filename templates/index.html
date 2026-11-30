@@ -1,16 +1,14 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>Welcome to ethpages!</title>
-<style>
-html { color-scheme: light dark; }
-body { width: 35em; margin: 0 auto;
-font-family: Tahoma, Verdana, Arial, sans-serif; }
-</style>
-</head>
-<body>
-<h1>Welcome to ethpages!</h1>
+{% extends "base.html" %}
 
-<p><em>Thank you for using ethpages.</em></p>
-</body>
-</html>
+{% block content %}
+<h1>{{ section.title | default(value=config.title) }}</h1>
+{{ section.content | safe }}
+
+<h2>Courses</h2>
+<ul class="courses">
+  {%- for course_path in section.subsections %}
+  {%- set course = get_section(path=course_path) %}
+  <li><a href="{{ course.permalink }}">{{ course.title }}</a>{% if course.description %} — {{ course.description }}{% endif %}</li>
+  {%- endfor %}
+</ul>
+{% endblock content %}

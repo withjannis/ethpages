@@ -1,8 +1,22 @@
 name = "ethpages"
 compatibility_date = "2026-01-22"
 
+# Previews on <branch>-ethpages.<subdomain>.workers.dev (no DNS setup needed).
+preview_urls = true
+
 [build]
 command = "bash ./build.sh"
 
 [assets]
 directory = "./public"
+not_found_handling = "404-page"
+
+# Production on ethpages.withjannis.dev, and every non-production branch as
+# a Preview on <branch>.ethpages.withjannis.dev (e.g. claude-v1.ethpages…).
+# Cloudflare issues the *.ethpages.withjannis.dev wildcard certificate itself.
+# Requires the withjannis.dev zone to be on this Cloudflare account; applied by
+# `wrangler deploy`, i.e. once this file is on the production branch.
+[[routes]]
+pattern = "ethpages.withjannis.dev"
+custom_domain = true
+previews_enabled = true

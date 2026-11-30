@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <link rel="stylesheet" href="{{ get_url(path='vendor/latex-css/style.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='vendor/katex/katex.min.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='site.css') }}">
+  <script defer src="{{ get_url(path='vendor/katex/katex.min.js') }}"></script>
+  <script defer src="{{ get_url(path='vendor/katex/auto-render.min.js') }}"></script>
+  <script defer src="{{ get_url(path='site.js') }}"></script>
+</head>
+<body class="latex-dark-auto">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ Contents</button>
+  <div class="layout">
+    {% include "partials/sidebar.html" %}
+    <main id="content">
+      {% block content %}{% endblock content %}
+    </main>
+  </div>
+</body>
+</html>
